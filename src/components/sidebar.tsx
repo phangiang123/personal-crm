@@ -43,13 +43,13 @@ export function Sidebar() {
             <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-neutral-400">
               Mục lục
             </p>
-            {toc.map((item, i) => (
+            {toc.map((item) => (
               <a
                 key={item.id}
                 href={`#chapter-${item.id}`}
                 className="block truncate rounded-md px-3 py-1.5 text-sm text-blue-700 hover:bg-neutral-100 hover:underline"
               >
-                {i + 1}. {item.title}
+                {item.title}
               </a>
             ))}
           </div>
