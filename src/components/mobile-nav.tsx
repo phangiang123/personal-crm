@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { logoutAction } from "@/lib/actions/auth";
+import { useToc } from "@/components/toc-context";
 
 const NAV_ITEMS = [
   { href: "/", label: "Dashboard" },
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+  const toc = useToc();
 
   return (
     <div className="md:hidden">
@@ -71,7 +73,7 @@ export function MobileNav() {
                 </svg>
               </button>
             </div>
-            <nav className="flex-1 space-y-1 px-3">
+            <nav className="flex-1 space-y-1 overflow-y-auto px-3">
               {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.href}
@@ -82,6 +84,23 @@ export function MobileNav() {
                   {item.label}
                 </Link>
               ))}
+              {toc.length > 0 && (
+                <div className="mt-4 border-t border-neutral-200 pt-4">
+                  <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-neutral-400">
+                    Mục lục
+                  </p>
+                  {toc.map((item, i) => (
+                    <a
+                      key={item.id}
+                      href={`#chapter-${item.id}`}
+                      onClick={() => setOpen(false)}
+                      className="block truncate rounded-md px-3 py-1.5 text-sm text-blue-700 hover:bg-neutral-100 hover:underline"
+                    >
+                      {i + 1}. {item.title}
+                    </a>
+                  ))}
+                </div>
+              )}
             </nav>
             <form action={logoutAction} className="border-t border-neutral-200 p-3">
               <button

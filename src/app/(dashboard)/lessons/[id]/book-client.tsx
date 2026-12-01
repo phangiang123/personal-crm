@@ -7,6 +7,7 @@ import {
   deleteChapter,
 } from "@/lib/actions/books";
 import { inputClass } from "@/components/form-controls";
+import { useRegisterToc } from "@/components/toc-context";
 
 type ChapterData = {
   id: string;
@@ -142,6 +143,8 @@ export function BookClient({
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
+  useRegisterToc(chapters.map((c) => ({ id: c.id, title: c.title })));
+
   function handleAddChapter(e: React.FormEvent) {
     e.preventDefault();
     if (!newTitle.trim()) return;
@@ -162,25 +165,6 @@ export function BookClient({
         <h1 className="text-xl font-semibold text-neutral-900">{bookTitle}</h1>
         <p className="text-sm text-neutral-500">{chapters.length} chương</p>
       </div>
-
-      {chapters.length > 0 && (
-        <div className="rounded-lg border border-neutral-200 bg-white p-4">
-          <h2 className="mb-2 text-sm font-semibold text-neutral-700">
-            Mục lục
-          </h2>
-          <div className="space-y-1">
-            {chapters.map((c, i) => (
-              <a
-                key={c.id}
-                href={`#chapter-${c.id}`}
-                className="block truncate rounded px-2 py-1 text-sm text-blue-700 hover:bg-neutral-50 hover:underline"
-              >
-                {i + 1}. {c.title}
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
 
       <form onSubmit={handleAddChapter} className="flex gap-2">
         <input
