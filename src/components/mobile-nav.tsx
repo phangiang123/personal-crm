@@ -13,6 +13,7 @@ const NAV_ITEMS = [
   { href: "/calendar", label: "Lịch" },
   { href: "/journal", label: "Tổng kết ngày" },
   { href: "/warehouse-leads", label: "Tìm kho hàng" },
+  { href: "/lessons", label: "Bài học" },
   { href: "/tags", label: "Tags" },
   { href: "/settings", label: "Settings" },
 ];

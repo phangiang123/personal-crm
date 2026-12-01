@@ -21,6 +21,26 @@ model PushSubscription {
   createdAt DateTime @default(now())
 }
 
+model Book {
+  id        String    @id @default(cuid())
+  title     String
+  createdAt DateTime  @default(now())
+  chapters  Chapter[]
+}
+
+model Chapter {
+  id         String   @id @default(cuid())
+  bookId     String
+  book       Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  title      String
+  order      Int      @default(0)
+  takeaway   String?
+  reflection String?
+  createdAt  DateTime @default(now())
+
+  @@index([bookId, order])
+}
+
 model WarehouseLead {
   id        String   @id @default(cuid())
   title     String
